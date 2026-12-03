@@ -9884,6 +9884,7 @@
   {"concurso":11248,"fecha":"30/04/2025","sorteo":"Clásico","numeros":[3,7,13,15,16]},
   {"concurso":11249,"fecha":"01/05/2025","sorteo":"Clásico","numeros":[7,10,17,18,20]},
   {"concurso":11250,"fecha":"01/05/2025","sorteo":"Clásico","numeros":[3,8,11,16,27]},
+  {"concurso":11251,"fecha":"02/05/2025","sorteo":"Clásico","numeros":[7,9,10,13,24]},
   {"concurso":11252,"fecha":"02/05/2025","sorteo":"Clásico","numeros":[6,7,25,27,28]},
   {"concurso":11253,"fecha":"03/05/2025","sorteo":"Clásico","numeros":[6,9,17,20,22]},
   {"concurso":11254,"fecha":"03/05/2025","sorteo":"Clásico","numeros":[2,4,9,15,17]},
@@ -11041,5 +11042,6 @@
   {"concurso":12406,"fecha":"30/11/2026","sorteo":"Clásico","numeros":[6,12,15,19,26]},
   {"concurso":12407,"fecha":"01/12/2026","sorteo":"De las tres","numeros":[10,11,14,19,28]},
   {"concurso":12408,"fecha":"01/12/2026","sorteo":"Clásico","numeros":[5,6,10,11,26]},
-  {"concurso":12409,"fecha":"02/12/2026","sorteo":"De las tres","numeros":[9,14,18,26,27]}
+  {"concurso":12409,"fecha":"02/12/2026","sorteo":"De las tres","numeros":[9,14,18,26,27]},
+  {"concurso":12410,"fecha":"02/12/2026","sorteo":"Clásico","numeros":[5,10,11,26,27]}
 ]
