@@ -37,6 +37,7 @@
   <section>
 <div class="ultimos-resultados-box">
 <style>@media (min-width:640px){ .ultimos-resultados-box .sorteo-info { min-width:200px; } }</style>
+<style>.ultimos-resultados-box .sorteo-ultimo{border-color:#2563eb;box-shadow:0 0 0 2px rgba(37,99,235,0.18);}</style>
   <div style="display:flex; justify-content:flex-end; margin-bottom:10px;">
     <button class="btn-toggle-resultados" onclick="toggleUltimosResultados()" id="btnToggleResultados">
       👁️ Ocultar resultados
@@ -46,23 +47,6 @@
     <div class="section-header">
       <h1 class="section-title">Resultados Chispazo de las tres y Clásico de hoy</h1>
       <span class="fecha-badge">📅 10/12/2026</span>
-    </div>
-    <div class="sorteo-card-compact">
-      <div class="sorteo-info">
-        <a href="chispazo-clasico.html" title="Resultados de Chispazo Clásico" style="text-decoration:none;">        <span class="badge-tipo badge-clasico">Clásico</span></a>
-        <a href="concurso-12424.html" style="text-decoration:none;">        <span class="concurso-num" style="color:#64748b;">#12424</span></a>
-      </div>
-      <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
-        <div class="esferas-container atenuado">
-          <div class="esfera-sm">07</div>
-          <div class="esfera-sm">15</div>
-          <div class="esfera-sm">21</div>
-          <div class="esfera-sm">24</div>
-          <div class="esfera-sm">28</div>
-        </div>
-        <span style="font-size:0.8rem; font-weight:600; color:#64748b;">09/12/2026</span>
-      </div>
-      <a class="btn-premios" href="premios_clasico.html" style="display:inline-block; margin-top:8px; padding:6px 14px; background:#ede9fe; color:#7c3aed; font-weight:600; font-size:0.85rem; border-radius:999px; text-decoration:none;">Premios &gt;</a>
     </div>
     <div class="sorteo-card-compact">
       <div class="sorteo-info">
@@ -80,6 +64,23 @@
         <span style="font-size:0.8rem; font-weight:600; color:#64748b;">09/12/2026</span>
       </div>
       <a class="btn-premios" href="premios_tres.html" style="display:inline-block; margin-top:8px; padding:6px 14px; background:#ede9fe; color:#7c3aed; font-weight:600; font-size:0.85rem; border-radius:999px; text-decoration:none;">Premios &gt;</a>
+    </div>
+    <div class="sorteo-card-compact sorteo-ultimo">
+      <div class="sorteo-info">
+        <a href="chispazo-clasico.html" title="Resultados de Chispazo Clásico" style="text-decoration:none;">        <span class="badge-tipo badge-clasico">Clásico</span></a>
+        <a href="concurso-12424.html" style="text-decoration:none;">        <span class="concurso-num" style="color:#64748b;">#12424</span></a>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div class="esferas-container atenuado">
+          <div class="esfera-sm">07</div>
+          <div class="esfera-sm">15</div>
+          <div class="esfera-sm">21</div>
+          <div class="esfera-sm">24</div>
+          <div class="esfera-sm">28</div>
+        </div>
+        <span style="font-size:0.8rem; font-weight:600; color:#64748b;">09/12/2026</span>
+      </div>
+      <a class="btn-premios" href="premios_clasico.html" style="display:inline-block; margin-top:8px; padding:6px 14px; background:#ede9fe; color:#7c3aed; font-weight:600; font-size:0.85rem; border-radius:999px; text-decoration:none;">Premios &gt;</a>
     </div>
   </div>
 </div>
@@ -167,6 +168,7 @@ function toggleUltimosResultados() {
   <a class="tab-btn-estadisticas" href="generador.html">🎲 Genera tus combinaciones</a>
   <a class="tab-btn-estadisticas" href="seguimiento.html">⭐ Seguimiento</a>
   <a class="tab-btn-estadisticas" href="comprueba.html">🎯 Comprueba tu combinación</a>
+  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas</a>
 </div>
 <style>
 .ayuda-pestana { margin:0 0 16px; }
@@ -203,7 +205,9 @@ function toggleUltimosResultados() {
         <table class="table-stats" id="tablaUnos">
           <thead><tr><th class="th-filtro"><div class="sel-enc"><select id="selUnosN1" data-etq="N1" title="N1"></select></div></th><th>Total</th><th>Última fecha</th><th>Concurso</th><th>Atraso</th><th>Acciones</th></tr></thead>
           <tbody id="tbodyUnos"></tbody>
-        </table></div></div>
+        </table></div>
+      <p class="descarga-csv" style="margin:10px 4px 0;font-size:0.9rem;"><span>📥 ¿Prefieres verlo en Excel? <a href="descargar-unos-csv.html"><b>Descarga esta tabla en Excel, Google Sheets o CSV</b></a>. Datos históricos.</span></p>
+      </div>
     <div class="stats-card">
       <div class="stats-title" id="tituloPares"><span>🔗 Combinaciones de dos números: Frecuencia > 35</span></div>
       <div class="tabla-acciones"><button type="button" class="chip-filtro-num" id="chipNumeroPares" onclick="quitarFiltroNumero()" hidden></button><button type="button" class="btn-reset-filtro js-reset-filtros" onclick="limpiarFiltrosCruzados()">Restablecer filtros</button></div>
@@ -213,6 +217,7 @@ function toggleUltimosResultados() {
           <thead><tr><th class="th-min"><div class="min-enc"><span>N1</span><select class="sel-min" id="selParesN1" data-etq="N1" title="N1" aria-label="N1"></select></div></th><th class="th-min"><div class="min-enc"><span>N2</span><select class="sel-min" id="selParesN2" data-etq="N2" title="N2" aria-label="N2"></select></div></th><th class="th-min"><div class="min-enc"><span>P1</span><select class="sel-min" id="selParesP1" data-etq="P1" title="P1" aria-label="P1"></select></div></th><th class="th-min"><div class="min-enc"><span>P2</span><select class="sel-min" id="selParesP2" data-etq="P2" title="P2" aria-label="P2"></select></div></th><th class="th-min"><div class="min-enc"><span>Total</span><input type="number" min="0" id="minTotalesPares" value="35" title="Mín. Totales" aria-label="Mín. Totales"></div></th><th class="th-min"><div class="min-enc"><span>Atraso</span><input type="number" min="0" id="minDistanciaPares" value="0" title="Mín. Atraso" aria-label="Mín. Atraso"></div></th><th>Fecha</th><th>Concurso</th><th>Acciones</th></tr></thead>
           <tbody id="tbodyPares"></tbody>
         </table></div>
+      <p class="descarga-csv" style="margin:10px 4px 0;font-size:0.9rem;"><span>📥 ¿Prefieres verlo en Excel? <a href="descargar-pares-csv.html"><b>Descarga esta tabla en Excel, Google Sheets o CSV</b></a>. Datos históricos.</span></p>
       </div>
 <script>(function(){var t=document.getElementById('tablaPares');if(!t||!t.tBodies[0])return;var c=t.closest('.table-scroll-container');if(!c)return;var N=8;function aj(){var r=t.tBodies[0].rows;if(!r.length)return;var h=t.tHead?t.tHead.offsetHeight:0,k=Math.min(N,r.length);for(var i=0;i<k;i++)h+=r[i].offsetHeight;h+=(c.offsetHeight-c.clientHeight)+2;c.style.setProperty('max-height',h+'px','important');}new MutationObserver(aj).observe(t.tBodies[0],{childList:true});window.addEventListener('resize',aj);aj();})();</script>
 </div>
@@ -725,7 +730,6 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
   <a href='estadisticas-chispazo.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>📊 Estadísticas del Chispazo</a>
   <a href='como-ganar-chispazo.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>🏆 Cómo ganar el Chispazo: probabilidades</a>
   <a href='resultados-de-ayer.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>🗓️ Resultados de ayer</a>
-  <a href='proximo-sorteo.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>⏰ Próximo sorteo</a>
   <a href='numeros-atrasados.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>⏳ Números, pares y tríos atrasados</a>
   <a href='concursos.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>📋 Ver todos los concursos</a>
   <a href='manual.html' style='color:#2563eb; font-weight:600; text-decoration:none;'>📖 Manual: cómo leer las estadísticas</a>
