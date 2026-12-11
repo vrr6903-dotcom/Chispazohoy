@@ -130,7 +130,7 @@ var historialCacheJSON = null;
 async function cargarHistorialJSON() {
   if (historialCacheJSON) return historialCacheJSON;
   try {
-    const resp = await fetch('historial.json');
+    const resp = await fetch('historial.json', { cache: 'no-cache' });
     historialCacheJSON = await resp.json();
   } catch (e) {
     historialCacheJSON = [];
