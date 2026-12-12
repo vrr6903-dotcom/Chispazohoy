@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Posiciones de los números de Chispazo: cuántas veces sale cada número como menor, mayor o intermedio | Chispazo</title>
+<meta name="description" content="Cuántas veces cada número de Chispazo ha salido como el menor, el segundo... o el mayor del sorteo: mapa de calor, gráficas y descarga CSV. Datos históricos.">
+<link rel="canonical" href="https://www.resultadoschispazohoy.com/posiciones.html">
+<link rel="stylesheet" href="estilos.css">
+<style>
+.tabs-estadisticas { display:flex; gap:4px; background:#fff; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.06); padding:6px; margin:10px 0 18px; flex-wrap:wrap; }
+.tab-btn-estadisticas { background:none; border:none; padding:10px 18px; font-size:1rem; font-weight:600; color:#64748b; cursor:pointer; border-radius:8px; text-decoration:none; display:inline-block; transition:background 0.15s, color 0.15s; }
+.tab-btn-estadisticas:hover { background:#eff6ff; color:#2563eb; }
+.tab-btn-estadisticas.activo { color:#fff; background:#2563eb; box-shadow:0 2px 6px rgba(37,99,235,0.35); }
+.buscar-historial-caja { background:#fff; border-radius:12px; padding:20px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+.buscar-historial-controles { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+.buscar-historial-controles input { padding:8px 12px; border:1px solid #cbd5e1; border-radius:6px; font-size:0.95rem; min-width:180px; }
+.buscar-historial-controles button { padding:9px 16px; border:none; border-radius:6px; font-weight:600; font-size:0.9rem; cursor:pointer; }
+.btn-buscar-historial { background:#2563eb; color:#fff; }
+.btn-limpiar-historial { background:#94a3b8; color:#fff; }
+.badge-numero-verde { display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:24px; padding:0 4px; background:#22c55e; color:#fff; font-weight:700; border-radius:6px; font-size:0.85rem; }
+.tabla-historial { width:100%; border-collapse:collapse; margin-top:12px; }
+.tabla-historial th { background:#2f6690; color:#fff; padding:10px; text-align:center; font-size:0.9rem; }
+.gpa-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #cbd5e1;color:#334155;cursor:pointer;font-size:0.9rem;font-weight:600;padding:8px 12px;border-radius:20px;}
+.gpa-chip:hover{border-color:#2563eb;color:#2563eb;}
+.gpa-chip.activo{background:#eff6ff;border-color:#2563eb;color:#1d4ed8;}
+.gpa-atraso{background:#f1f5f9;border-radius:10px;padding:1px 7px;font-size:0.78rem;color:#64748b;}
+.gpa-chip.activo .gpa-atraso{background:#dbeafe;color:#1d4ed8;}
+#gpaBtnUsar:disabled{opacity:0.5;cursor:not-allowed;}
+
+</style>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5422638852734894" crossorigin="anonymous"></script>
+<script>
+  (function(){var interno=false;try{var m=location.search.match(/[?&]interno=([01])(&|$)/);if(m){if(m[1]==='1'){localStorage.setItem('interno','1');}else{localStorage.removeItem('interno');}}interno=localStorage.getItem('interno')==='1';}catch(e){}if(interno){window['ga-disable-G-6FLMZMW6E4']=true;}})();
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6FLMZMW6E4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6FLMZMW6E4');
+</script>
+</head>
+<body>
+<header class="header-bar">
+  <div class="header-brand">⚡ Resultados Chispazo<a href="manual.html" style="margin-left:14px; background:rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.4); padding:6px 14px; border-radius:18px; font-size:0.9rem; font-weight:600; text-decoration:none; white-space:nowrap;">📖 Manual</a></div>
+  <nav class="nav-menu" style="flex-wrap:wrap;gap:8px;justify-content:flex-end">
+  </nav>
+</header>
+<main class="main-container">
+  <aside class="aside-left">
+  </aside>
+  <section>
+<div class="separador-estadisticas"><span>📊 ESTADÍSTICAS DETALLADAS</span></div>
+<div class="tabs-estadisticas">
+  <a class="tab-btn-estadisticas" href="index.html">📊 Números</a>
+  <a class="tab-btn-estadisticas" href="trios.html">🧩 Tríos</a>
+  <a class="tab-btn-estadisticas activo" href="posiciones.html">📍 Posiciones</a>
+  <a class="tab-btn-estadisticas" href="buscar.html">🔍 Busca tus números</a>
+  <a class="tab-btn-estadisticas" href="analiza-tu-numero.html">🔢 Analiza tu número</a>
+  <a class="tab-btn-estadisticas" href="comprueba.html">🎯 Comprueba tu combinación</a>
+  <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas</a>
+</div>
+<style>
+.ayuda-pestana { margin:0 0 16px; }
+.ayuda-pestana > summary { display:inline-flex; align-items:center; gap:6px; cursor:pointer; list-style:none; padding:8px 14px; background:#eff6ff; border:1px solid #bfdbfe; border-radius:20px; color:#1d4ed8; font-weight:600; font-size:0.9rem; user-select:none; }
+.ayuda-pestana > summary::-webkit-details-marker { display:none; }
+.ayuda-pestana > summary::after { content:'\25BE'; font-size:0.8rem; transition:transform 0.15s; }
+.ayuda-pestana[open] > summary::after { transform:rotate(180deg); }
+.ayuda-contenido { margin-top:10px; background:#fff; border:1px solid #e2e8f0; border-radius:12px; padding:14px 18px; font-size:0.9rem; line-height:1.55; color:#334155; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+.ayuda-contenido ul { margin:0; padding-left:20px; }
+.ayuda-contenido li { margin:6px 0; }
+.ayuda-aviso { margin:10px 0 0; padding-top:10px; border-top:1px solid #e2e8f0; font-size:0.8rem; color:#64748b; }
+</style>
+<details class="ayuda-pestana" id="ayudaPestana" data-pestana="8">
+  <summary>💡 ¿Cómo usar esta pestaña?</summary>
+  <div class="ayuda-contenido">
+    <ul>
+      <li>Los números de cada sorteo se ordenan de menor a mayor. La <b>posición 1</b> es el menor y la última posición es el mayor.</li>
+      <li>La tabla muestra, para cada número, cuántas veces ocupó cada posición. Cambia entre <b>% de los sorteos</b> y <b>Veces</b>.</li>
+      <li>Toca un número de la tabla, o usa los selectores, para ver su gráfica por posición; o cambia a <b>Por posición</b> para ver qué números la ocupan más.</li>
+      <li><b>Descargar tabla (CSV)</b> la guarda para Excel o Google Sheets.</li>
+      <li>Son datos históricos, no una predicción: cada sorteo es independiente.</li>
+    </ul>
+  </div>
+</details>
+<script>(function(){var d=document.getElementById('ayudaPestana');if(!d)return;try{var k='ayudaVista_'+d.getAttribute('data-pestana');if(false&&!localStorage.getItem(k)){d.open=true;localStorage.setItem(k,'1');}}catch(e){}})();</script>
+<div style="margin:0 0 12px;"><h1 style="font-size:1.3rem;margin:0 0 4px;color:#1e293b;">Posiciones de los números de Chispazo</h1><p style="margin:0;color:#475569;font-size:0.93rem;line-height:1.5;">En cada sorteo de Chispazo los 5 números se ordenan de menor a mayor. Aquí ves, en todo el historial, cuántas veces cada número ha salido como el <b>menor</b> (posición 1), el segundo, el tercero... y el <b>mayor</b> (posición 5). Cambia entre porcentaje y conteo, elige un número o una posición para ver su gráfica y descarga la tabla en CSV. Son datos históricos: cada sorteo es independiente y esto no predice el siguiente.</p></div>
+<style>
+.pos-caja { background:#fff; border-radius:12px; padding:18px; box-shadow:0 2px 8px rgba(0,0,0,0.06); margin:0 0 16px; }
+.pos-barra { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:0 0 12px; }
+.pos-btn { background:#fff; border:1px solid #cbd5e1; color:#334155; cursor:pointer; font-size:0.9rem; font-weight:600; padding:8px 14px; border-radius:20px; }
+.pos-btn:hover { border-color:#2563eb; color:#2563eb; }
+.pos-btn.activo { background:#eff6ff; border-color:#2563eb; color:#1d4ed8; }
+.pos-csv { margin-left:auto; background:#2563eb; border-color:#2563eb; color:#fff; }
+.pos-csv:hover { background:#1d4ed8; color:#fff; }
+.pos-select { padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:0.9rem; background:#fff; color:#1e293b; }
+.pos-tabla { width:100%; border-collapse:collapse; font-size:0.9rem; }
+.pos-tabla th { background:#2f6690; color:#fff; padding:9px 6px; text-align:center; font-size:0.85rem; position:sticky; top:0; }
+.pos-tabla td { padding:6px; text-align:center; border-bottom:1px solid #f1f5f9; }
+.pos-tabla tr.sel td { outline:2px solid #2563eb; outline-offset:-2px; }
+.pos-tabla td.pos-num { cursor:pointer; }
+.pos-n { display:inline-flex; align-items:center; justify-content:center; min-width:28px; height:28px; border-radius:50%; background:#f59e0b; color:#fff; font-weight:700; font-size:0.85rem; }
+.pos-nota { margin:10px 0 0; font-size:0.82rem; color:#64748b; line-height:1.5; }
+.pos-dato { margin:0 0 12px; font-size:0.85rem; color:#64748b; }
+.pos-grafica { width:100%; height:auto; display:block; }
+.pos-resumen { margin:10px 0 0; font-size:0.92rem; color:#334155; line-height:1.55; }
+.pos-scroll { overflow-x:auto; }
+</style>
+<div class="pos-caja">
+  <p class="pos-dato" id="posDato">Cargando datos…</p>
+  <div class="pos-barra">
+    <button type="button" class="pos-btn activo" id="posBtnPct">% de los sorteos</button>
+    <button type="button" class="pos-btn" id="posBtnCnt">Veces</button>
+    <button type="button" class="pos-btn pos-csv" id="posBtnCsv">⬇️ Descargar tabla (CSV)</button>
+  </div>
+  <div class="pos-scroll"><table class="pos-tabla" id="posTabla"></table></div>
+  <p class="pos-nota">Cada columna suma 100 %: es el porcentaje de sorteos en que ese número ocupó esa posición. El color es más fuerte donde el valor es más alto dentro de su columna. Toca un número para ver su gráfica.</p>
+</div>
+<div class="pos-caja">
+  <div class="pos-barra">
+    <button type="button" class="pos-btn activo" id="posModoNum">Por número</button>
+    <button type="button" class="pos-btn" id="posModoPos">Por posición</button>
+    <select class="pos-select" id="posSelNum" aria-label="Número"></select>
+    <select class="pos-select" id="posSelPos" aria-label="Posición" style="display:none;"></select>
+  </div>
+  <div id="posGrafica"></div>
+  <p class="pos-resumen" id="posResumen"></p>
+</div>
+<p class="pos-nota" style="margin:0 0 18px;">Información histórica y de consulta: cada sorteo es independiente y los resultados pasados no predicen los siguientes.</p>
+  </section>
+  <aside class="aside-right">
+  </aside>
+</main>
+<div style='text-align:center; font-size:1.1rem; font-weight:bold; color:#1e293b; padding:1rem; margin-top:2rem; border-top:1px solid #e2e8f0;'>
+  ⚖️ Estadísticas como apoyo, tú decides tus números.<br>
+  <span style='font-size:0.9rem; font-weight:normal; color:#475569;'>Información sin validez oficial. Consulta siempre los resultados en la página oficial de la Lotería Nacional.</span>
+<span style="display:block; margin-top:8px; font-size:0.85rem; font-weight:normal;"><a href="acerca.html" style="color:#2563eb;">Acerca de</a> · <a href="privacidad.html" style="color:#2563eb;">Privacidad</a> · <a href="contacto.html" style="color:#2563eb;">Contacto</a></span>
+</div>
+<script>
+  function FF(f){ return f; }
+var historialCacheJSON = null;
+async function cargarHistorialJSON() {
+  if (historialCacheJSON) return historialCacheJSON;
+  try {
+    const resp = await fetch('historial.json', { cache: 'no-cache' });
+    historialCacheJSON = await resp.json();
+  } catch (e) {
+    historialCacheJSON = [];
+    console.error('No se pudo cargar historial.json', e);
+  }
+  return historialCacheJSON;
+}
+
+var POS = {
+  total: 28, k: 5,
+  loc: 'es-MX',
+  mostrarConcurso: true,
+  archivoCsv: 'positions-chispazo.csv',
+  t: {
+    pos: 'Pos. ',
+    numero: 'Número',
+    menor: 'menor', mayor: 'mayor',
+    analizados: 'Sorteos analizados: ',
+    alConcurso: ' · hasta el concurso ',
+    alFecha: ' · hasta el ',
+    error: 'No se pudo cargar el historial. Intenta recargar la página.',
+    veces: 'veces',
+    tituloNum: 'El {0} en cada posición',
+    tituloPos: 'Posición {0}: qué números la ocupan',
+    resNum: 'El {0} ha salido {1} veces en total. Su posición más frecuente es la {2} ({3}).',
+    resNumNunca: 'El {0} todavía no aparece en el historial.',
+    resPos: 'En la posición {0} el número que más veces ha salido es el {1} ({2}).'
+  }
+};
+(function(){
+  var N=POS.total, K=POS.k, T=POS.t;
+  var cnt=[], tot=0, colMax=[], metrica='pct', modo='num', selNum=1, selPos=1, ultimoC=0, ultimaF='';
+  function $(id){ return document.getElementById(id); }
+  function z(n){ return n<10 ? '0'+n : ''+n; }
+  function fmt(v){ return Number(v).toLocaleString(POS.loc); }
+  function pct(v){ return (tot ? v*100/tot : 0).toLocaleString(POS.loc,{minimumFractionDigits:2,maximumFractionDigits:2})+'%'; }
+  function val(v){ return metrica==='pct' ? pct(v) : fmt(v); }
+  function tt(s){ for(var i=1;i<arguments.length;i++) s=s.replace('{'+(i-1)+'}',arguments[i]); return s; }
+  function tablaVacia(){ cnt=[]; for(var n=0;n<=N;n++){ var r=[]; for(var k=0;k<K;k++) r.push(0); cnt.push(r); } }
+  function calcular(h){
+    tablaVacia(); tot=0; ultimoC=0; ultimaF='';
+    for(var i=0;i<h.length;i++){
+      var a=(h[i].numeros||[]).slice().sort(function(x,y){return x-y;});
+      if(a.length<K) continue;
+      for(var k=0;k<K;k++){ var n=a[k]; if(n>=1&&n<=N) cnt[n][k]++; }
+      tot++;
+      if(h[i].concurso>=ultimoC){ ultimoC=h[i].concurso; ultimaF=h[i].fecha; }
+    }
+    colMax=[]; for(var k2=0;k2<K;k2++){ var m=0; for(var n2=1;n2<=N;n2++) if(cnt[n2][k2]>m) m=cnt[n2][k2]; colMax.push(m); }
+  }
+  function pintarTabla(){
+    var h='<thead><tr><th>'+T.numero+'</th>';
+    for(var k=0;k<K;k++) h+='<th>'+T.pos+(k+1)+(k===0?' ('+T.menor+')':(k===K-1?' ('+T.mayor+')':''))+'</th>';
+    h+='</tr></thead><tbody>';
+    for(var n=1;n<=N;n++){
+      h+='<tr'+(modo==='num'&&n===selNum?' class="sel"':'')+'><td class="pos-num" data-n="'+n+'"><span class="pos-n">'+z(n)+'</span></td>';
+      for(var k2=0;k2<K;k2++){
+        var v=cnt[n][k2], a=colMax[k2]?v/colMax[k2]:0;
+        var bg=v?'background:rgba(37,99,235,'+(0.08+a*0.72).toFixed(2)+');':'';
+        var col=a>0.62?'color:#fff;':'color:#1e293b;';
+        h+='<td style="'+bg+col+'">'+(v?val(v):'–')+'</td>';
+      }
+      h+='</tr>';
+    }
+    $('posTabla').innerHTML=h+'</tbody>';
+    var celdas=$('posTabla').querySelectorAll('td.pos-num');
+    for(var i=0;i<celdas.length;i++) celdas[i].addEventListener('click',function(){ selNum=parseInt(this.getAttribute('data-n'),10); $('posSelNum').value=selNum; setModo('num'); });
+  }
+  function barras(vals, labs, hi){
+    var W=680,H=270,L=46,R=8,Tp=22,B=34, iw=W-L-R, ih=H-Tp-B, max=0;
+    for(var i=0;i<vals.length;i++) if(vals[i]>max) max=vals[i];
+    if(max<=0) max=1;
+    var paso=metrica==='pct'?(Math.pow(10,Math.floor(Math.log(max*100/tot)/Math.LN10))):Math.pow(10,Math.floor(Math.log(max)/Math.LN10));
+    var tope=metrica==='pct'?Math.ceil((max*100/tot)/paso)*paso*tot/100:Math.ceil(max/paso)*paso;
+    if(!(tope>0)) tope=max;
+    var s='<svg class="pos-grafica" viewBox="0 0 '+W+' '+H+'" role="img">';
+    for(var g=0;g<=4;g++){
+      var yv=tope*g/4, y=Tp+ih-ih*g/4;
+      s+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e2e8f0"/>';
+      s+='<text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#64748b">'+(metrica==='pct'?(yv*100/tot).toLocaleString(POS.loc,{maximumFractionDigits:1})+'%':fmt(Math.round(yv)))+'</text>';
+    }
+    var bw=iw/vals.length;
+    for(var j=0;j<vals.length;j++){
+      var hh=ih*vals[j]/tope, x=L+j*bw+bw*0.15, w=bw*0.7, y2=Tp+ih-hh;
+      s+='<rect x="'+x.toFixed(1)+'" y="'+y2.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="3" fill="'+(j===hi?'#f59e0b':'#2563eb')+'"/>';
+      if(vals.length<=10||j===hi) s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(y2-5).toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">'+val(vals[j])+'</text>';
+      s+='<text x="'+(x+w/2).toFixed(1)+'" y="'+(H-14)+'" text-anchor="middle" font-size="'+(vals.length>14?9:12)+'" fill="#475569">'+labs[j]+'</text>';
+    }
+    return s+'</svg>';
+  }
+  function pintarGrafica(){
+    var vals=[], labs=[], hi=-1, res='', titulo='';
+    if(modo==='num'){
+      var tn=0, mejor=0;
+      for(var k=0;k<K;k++){ vals.push(cnt[selNum][k]); labs.push(T.pos+(k+1)); tn+=cnt[selNum][k]; if(cnt[selNum][k]>cnt[selNum][mejor]) mejor=k; }
+      hi=mejor; titulo=tt(T.tituloNum,z(selNum));
+      res=tn? tt(T.resNum,z(selNum),fmt(tn),mejor+1,pct(cnt[selNum][mejor])) : tt(T.resNumNunca,z(selNum));
+    } else {
+      var mn=1;
+      for(var n=1;n<=N;n++){ vals.push(cnt[n][selPos-1]); labs.push(z(n)); if(cnt[n][selPos-1]>cnt[mn][selPos-1]) mn=n; }
+      hi=mn-1; titulo=tt(T.tituloPos,selPos);
+      res=tt(T.resPos,selPos,z(mn),pct(cnt[mn][selPos-1]));
+    }
+    $('posGrafica').innerHTML='<p style="margin:0 0 6px;font-weight:700;color:#1e293b;">'+titulo+'</p>'+barras(vals,labs,hi);
+    $('posResumen').textContent=res;
+  }
+  function setModo(m){
+    modo=m;
+    $('posModoNum').className='pos-btn'+(m==='num'?' activo':''); $('posModoPos').className='pos-btn'+(m==='pos'?' activo':'');
+    $('posSelNum').style.display=m==='num'?'':'none'; $('posSelPos').style.display=m==='pos'?'':'none';
+    pintarTabla(); pintarGrafica();
+  }
+  function setMetrica(m){
+    metrica=m; $('posBtnPct').className='pos-btn'+(m==='pct'?' activo':''); $('posBtnCnt').className='pos-btn'+(m==='cnt'?' activo':'');
+    pintarTabla(); pintarGrafica();
+  }
+  function descargarCsv(){
+    var l=['Numero'];
+    for(var k=1;k<=K;k++) l.push('Pos'+k+'_veces');
+    for(var k2=1;k2<=K;k2++) l.push('Pos'+k2+'_pct');
+    l.push('Total_veces');
+    var f=[l.join(',')];
+    for(var n=1;n<=N;n++){
+      var r=[n], s=0;
+      for(var a=0;a<K;a++){ r.push(cnt[n][a]); s+=cnt[n][a]; }
+      for(var b=0;b<K;b++) r.push((tot?cnt[n][b]*100/tot:0).toFixed(2));
+      r.push(s); f.push(r.join(','));
+    }
+    var blob=new Blob(['\uFEFF'+f.join('\r\n')],{type:'text/csv;charset=utf-8'});
+    var u=URL.createObjectURL(blob), a2=document.createElement('a');
+    a2.href=u; a2.download=POS.archivoCsv; document.body.appendChild(a2); a2.click(); document.body.removeChild(a2);
+    setTimeout(function(){ URL.revokeObjectURL(u); },1000);
+  }
+  var sn=''; for(var i=1;i<=N;i++) sn+='<option value="'+i+'">'+z(i)+'</option>'; $('posSelNum').innerHTML=sn;
+  var sp=''; for(var j=1;j<=K;j++) sp+='<option value="'+j+'">'+T.pos+j+'</option>'; $('posSelPos').innerHTML=sp;
+  $('posBtnPct').addEventListener('click',function(){ setMetrica('pct'); });
+  $('posBtnCnt').addEventListener('click',function(){ setMetrica('cnt'); });
+  $('posModoNum').addEventListener('click',function(){ setModo('num'); });
+  $('posModoPos').addEventListener('click',function(){ setModo('pos'); });
+  $('posSelNum').addEventListener('change',function(){ selNum=parseInt(this.value,10); setModo('num'); });
+  $('posSelPos').addEventListener('change',function(){ selPos=parseInt(this.value,10); setModo('pos'); });
+  $('posBtnCsv').addEventListener('click',descargarCsv);
+  cargarHistorialJSON().then(function(h){
+    if(!h||!h.length){ $('posDato').textContent=T.error; return; }
+    calcular(h);
+    $('posDato').textContent=T.analizados+fmt(tot)+(POS.mostrarConcurso?T.alConcurso+ultimoC:T.alFecha+FF(ultimaF));
+    setModo('num');
+  }).catch(function(){ $('posDato').textContent=T.error; });
+})();
+</script>
+</body>
+</html>
