@@ -216,6 +216,7 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
 </script>
 <script>
 (function(){
+  function FF(f){ return f; }
   const TEXTO_CARGANDO = 'Actualizando…';
   const TEXTO_ERROR = 'No se pudo cargar la información. Intenta recargar la página.';
   const LIMITE_FILAS = 500;
@@ -286,7 +287,7 @@ function limpiarFiltrosCruzados(){document.getElementById('tituloPares').innerHT
       html += '<tr data-total="'+t.total+'" data-distancia="'+t.distancia+'">'
         + '<td><b>'+n1+'</b></td><td><b>'+n2+'</b></td><td><b>'+n3+'</b></td>'
         + '<td>'+t.posicion1+'</td><td>'+t.posicion2+'</td><td>'+t.posicion3+'</td><td>'+t.total+'</td>'
-        + '<td class="distancia-bold">'+t.distancia+'</td><td>'+t.fecha+'</td><td>'+t.concurso+'</td>'
+        + '<td class="distancia-bold">'+t.distancia+'</td><td>'+FF(t.fecha)+'</td><td>'+t.concurso+'</td>'
         + '<td style="white-space:nowrap">'+(SEG_ON?'<button class="btn-grafica btn-seguir" title="'+TSEG.tip+'" onclick="seguirCombinacion(\'tercia\',\''+n1+','+n2+','+n3+'\', this)">'+TSEG.guardar+'</button> ':'')+'<button class="btn-grafica" title="Buscar la tercia \' + n1 + \', \' + n2 + \' y \' + n3 + \' en todo el historial" onclick="buscarSeleccionHistorial(\''+n1+','+n2+','+n3+'\',\''+t.posicion1+','+t.posicion2+','+t.posicion3+'\')">🔍 Buscar</button></td>'
         + '</tr>';
     });
