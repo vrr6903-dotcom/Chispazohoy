@@ -11069,5 +11069,6 @@
   {"concurso":12433,"fecha":"14/12/2026","sorteo":"De las tres","numeros":[1,4,13,16,17]},
   {"concurso":12434,"fecha":"14/12/2026","sorteo":"Clásico","numeros":[9,11,15,20,21]},
   {"concurso":12435,"fecha":"15/12/2026","sorteo":"De las tres","numeros":[9,12,13,17,27]},
-  {"concurso":12436,"fecha":"15/12/2026","sorteo":"Clásico","numeros":[2,6,7,17,20]}
+  {"concurso":12436,"fecha":"15/12/2026","sorteo":"Clásico","numeros":[2,6,7,17,20]},
+  {"concurso":12437,"fecha":"16/12/2026","sorteo":"De las tres","numeros":[4,7,9,19,20]}
 ]
