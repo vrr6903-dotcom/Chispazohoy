@@ -624,3 +624,36 @@ body {
         padding: 4px;
     }
 }
+
+
+/* ====================================================================================
+   Asides vacios (anuncio apagado): no se muestran ni reservan columna en pantallas anchas.
+   - ":not(:has(*))" = el aside no tiene ninguna etiqueta dentro (los saltos de linea no cuentan).
+   - Si el anuncio esta encendido, el aside trae su <script>/<div> y todo queda como siempre
+     (la columna reservada evita que la pagina "salte" cuando el anuncio carga).
+   - Con un banner encendido y el otro apagado, solo se reserva la columna del encendido.
+   Pegar al FINAL de estilos.css (despues de todo lo demas).
+   ==================================================================================== */
+.aside-left:not(:has(*)),
+.aside-right:not(:has(*)) {
+    display: none !important;
+}
+@media (min-width: 1200px) {
+    /* ambos vacios: solo el centro */
+    .main-container:not(:has(> aside > *)) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    /* solo el izquierdo vacio: centro + columna derecha */
+    .main-container:has(> .aside-right > *):not(:has(> .aside-left > *)) {
+        grid-template-columns: minmax(0, 1fr) 200px;
+    }
+    /* solo el derecho vacio: columna izquierda + centro */
+    .main-container:has(> .aside-left > *):not(:has(> .aside-right > *)) {
+        grid-template-columns: 332px minmax(0, 1fr);
+    }
+    /* los bloques de la portada (.bp-wrap) se colocaban en la columna 2: sin columna izquierda van en la 1 */
+    .main-container:not(:has(> aside > *)) > .bp-wrap,
+    .main-container:has(> .aside-right > *):not(:has(> .aside-left > *)) > .bp-wrap {
+        grid-column: 1;
+    }
+}
