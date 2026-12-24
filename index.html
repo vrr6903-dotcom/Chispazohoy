@@ -88,7 +88,7 @@
   <div class="prox-centro"><span class="prox-reloj" id="ccProxT">Faltan --:--:--</span><span class="prox-det">Clásico · 23/12/2026 · 21:00 h</span></div>
   <a class="btn-premios" href="concurso-12452.html" style="display:inline-block;padding:6px 14px;background:#ede9fe;color:#7c3aed;font-weight:600;font-size:0.85rem;border-radius:999px;text-decoration:none;">Ver &gt;</a>
 </div>
-<script>(function(){var f=document.getElementById('ccProxFila'),t=document.getElementById('ccProxT');if(!f||!t)return;if(/[?&]c=\d/.test(location.search)){f.style.display='none';return;}var m=parseInt(f.dataset.ms,10);function z(n){return n<10?'0'+n:n;}function tic(){var d=m-Date.now();if(d>0){var s=Math.floor(d/1000),h=Math.floor(s/3600),mi=Math.floor(s%3600/60);t.textContent='Faltan '+z(h)+':'+z(mi)+':'+z(s%60);return;}t.textContent='Sorteando… el resultado aparece en unos minutos';t.style.fontSize='0.9rem';t.style.minWidth='0';if(Date.now()-m<2400000){clearInterval(i);setTimeout(function(){location.reload();},90000);}}var i=setInterval(tic,1000);tic();})();</script>
+<script>(function(){var f=document.getElementById('ccProxFila'),t=document.getElementById('ccProxT');if(!f||!t)return;var m=parseInt(f.dataset.ms,10);function z(n){return n<10?'0'+n:n;}function tic(){var d=m-Date.now();if(d>0){var s=Math.floor(d/1000),h=Math.floor(s/3600),mi=Math.floor(s%3600/60);t.textContent='Faltan '+z(h)+':'+z(mi)+':'+z(s%60);return;}t.textContent='Sorteando… el resultado aparece en unos minutos';t.style.fontSize='0.9rem';t.style.minWidth='0';if(Date.now()-m<2400000){clearInterval(i);setTimeout(function(){location.reload();},90000);}}var i=setInterval(tic,1000);tic();})();</script>
   </div>
 </div>
 <script>
@@ -118,35 +118,6 @@ function toggleUltimosResultados() {
     })(window, document, "clarity", "script", "ylfy15h8rn");
     })();
 </script>
-<script>
-(function(){
-  var m=location.search.match(/[?&]c=(\d{3,7})/); if(!m) return;
-  var c=m[1];
-  function z(n){return (n<10?'0':'')+n;}
-  fetch('concursos-recientes.json', { cache: 'no-cache' }).then(function(r){return r.json();}).then(function(d){
-    var x=d[c]; if(!x) return;
-    var cards=document.querySelectorAll('.sorteo-card-compact'); if(!cards.length) return;
-    var card=null;
-    for(var i=0;i<cards.length;i++){var b=cards[i].querySelector('.badge-tipo'); if(b&&b.textContent.trim()===x.t){card=cards[i];break;}}
-    if(!card) card=cards[0];
-    for(var j=0;j<cards.length;j++){ if(cards[j]!==card) cards[j].style.display='none'; }
-    var h1=document.querySelector('h1.section-title'); if(h1) h1.textContent='Resultado Chispazo del concurso '+c;
-    var fb=document.querySelector('.fecha-badge'); if(fb) fb.textContent='\uD83D\uDCC5 '+x.f;
-    var num=card.querySelector('.concurso-num'); if(num){num.textContent='#'+c; num.style.color='';
-      var a=num.parentNode; if(a&&a.tagName==='A') a.setAttribute('href','concurso-'+c+'.html');}
-    var es=card.querySelectorAll('.esfera-sm'); for(var k=0;k<es.length&&k<x.n.length;k++) es[k].textContent=z(x.n[k]);
-    var cont=card.querySelector('.esferas-container'); if(cont){cont.style.opacity='1';
-      var hijos=cont.parentNode.children; for(var q=hijos.length-1;q>=0;q--){ if(hijos[q].tagName==='SPAN') cont.parentNode.removeChild(hijos[q]); }
-      var f=document.createElement('span'); f.className='fecha-concurso'; f.style.cssText='font-size:0.8rem;font-weight:600;color:#64748b;'; f.textContent=x.f; cont.parentNode.appendChild(f);}
-    var pb=card.querySelector('.btn-premios');
-    if(x.p){ if(pb){pb.setAttribute('href','premios-concurso-'+c+'.html'); pb.style.display='';} }
-    else if(pb){ pb.style.display='none'; }
-    var box=document.createElement('div'); box.style.cssText='background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:0.9rem;color:#1e3a8a;text-align:center;';
-    box.innerHTML='Estás viendo el concurso <b>'+c+'</b> ('+x.f+') · <a href="index.html">Ver los de hoy</a>';
-    card.parentNode.insertBefore(box,card.parentNode.querySelector('.sorteo-card-compact'));
-  }).catch(function(){});
-})();
-</script>
 <div class="separador-estadisticas"><span>📊 ESTADÍSTICAS DETALLADAS</span></div>
 <style>
 .tabs-estadisticas { display:flex; gap:4px; background:#fff; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.06); padding:6px; margin:10px 0 18px; flex-wrap:wrap; }
@@ -171,8 +142,7 @@ function toggleUltimosResultados() {
   <a class="tab-btn-estadisticas" href="posiciones.html">📍 Posiciones <span style="margin-left:4px;background:#f97316;color:#fff;font-size:0.62rem;font-weight:800;padding:2px 7px;border-radius:9px;letter-spacing:0.5px;vertical-align:middle;">NUEVO</span></a>
   <a class="tab-btn-estadisticas activo" href="index.html">📊 Números</a>
   <a class="tab-btn-estadisticas" href="trios.html">🧩 Tríos</a>
-  <a class="tab-btn-estadisticas" href="buscar.html">🔍 Busca tus números</a>
-  <a class="tab-btn-estadisticas" href="analiza-tu-numero.html">🔢 Analiza tu número</a>
+  <a class="tab-btn-estadisticas" href="buscar.html">🔢 Analiza tu número</a>
   <a class="tab-btn-estadisticas" href="comprueba.html">🎯 Comprueba tu combinación</a>
   <a class="tab-btn-estadisticas" href="descargas.html">📥 Descargas Excel</a>
 </div>
